@@ -106,6 +106,33 @@
       "evidence": "Client import passed. Live fetch through www.youtube.com returned ProxyError under restricted access."
     }
   ],
+  "media_research": {
+    "commons": {
+      "status": "pass-live",
+      "checks": ["image search and fetch", "keyless video search", "exact video lookup", "reviewed video fetch", "automatic video source", "FFmpeg full decode"],
+      "video": {
+        "source_page": "https://commons.wikimedia.org/wiki/File:Lawn_Mower_Racing_GSR_Kartway_May_2008.ogv",
+        "author": "Royalbroil",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "sha256": "9fa77a092155d05b826e7015de195271693f8ae37e53e862552f891ba9b2dd48",
+        "codec": "theora",
+        "duration_seconds": 12.85,
+        "decoded_frames": 257
+      }
+    },
+    "pexels": {
+      "video_endpoint": "https://api.pexels.com/v1/videos/search",
+      "status": "fixture-pass-live-requires-key",
+      "key": "PEXELS_API_KEY"
+    },
+    "pixabay": {
+      "video_endpoint": "https://pixabay.com/api/videos/",
+      "status": "fixture-pass-live-requires-key",
+      "key": "PIXABAY_API_KEY"
+    },
+    "video_endpoint_sampling": "pass-15-to-30-fps-regression"
+  },
   "runtime": {
     "cpu_quota_cores": 4,
     "memory_limit_gib": 32,

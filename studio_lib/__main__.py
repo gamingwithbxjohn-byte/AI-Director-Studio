@@ -75,12 +75,14 @@ def parse():
     run = commands.add_parser("search", help="Find media candidates")
     run.add_argument("query")
     run.add_argument("--provider", choices=("commons", "pexels", "pixabay"), default="commons")
+    run.add_argument("--kind", choices=("image", "video"), help="Filter by image or video (keyword default: image)")
     run.add_argument("--exact", action="store_true", help="Resolve an exact Wikimedia Commons file title")
     run.add_argument("--output", type=Path)
     run = commands.add_parser("source", help="Search and download a rights-labeled Commons result")
     run.add_argument("query")
     run.add_argument("destination", type=Path)
     run.add_argument("--why", required=True)
+    run.add_argument("--kind", choices=("image", "video"), default="image")
     run = commands.add_parser("fetch", help="Download a reviewed media result and write provenance")
     run.add_argument("candidates", type=Path)
     run.add_argument("destination", type=Path)
@@ -88,6 +90,7 @@ def parse():
     run.add_argument("--why", required=True)
     run.add_argument("--rightsholder-confirmed", action="store_true")
     run.add_argument("--sha256")
+    run.add_argument("--kind", choices=("image", "video"), help="Require this media kind")
     run = commands.add_parser("transcribe", help="Transcribe, optionally align an exact script and flag mismatches")
     run.add_argument("audio", type=Path)
     run.add_argument("output", type=Path)
@@ -114,17 +117,21 @@ def main():
         elif args.command == "search":
             if args.exact and args.provider != "commons":
                 raise ValueError("--exact is available for Commons")
-            found = media.commons(args.query, exact=args.exact) if args.provider == "commons" else media.stock(args.provider, args.query)
+            if args.provider == "commons":
+                kind = args.kind if args.exact else (args.kind or "image")
+                found = media.commons(args.query, exact=args.exact, kind=kind)
+            else:
+                found = media.stock(args.provider, args.query, kind=args.kind or "image")
             result(found, args.output)
         elif args.command == "source":
-            candidate = media.select_commons(args.query)
+            candidate = media.select_commons(args.query, kind=args.kind)
             item = media.download(candidate, args.destination, args.why)
             result(item, args.destination.with_suffix(args.destination.suffix + ".json"))
         elif args.command == "fetch":
             source = load(args.candidates)
             candidate = source[args.index] if isinstance(source, list) else source
             item = media.download(candidate, args.destination, args.why, args.rightsholder_confirmed,
-                                  args.sha256 or candidate.get("sha256"))
+                                  args.sha256 or candidate.get("sha256"), kind=args.kind)
             result(item, args.destination.with_suffix(args.destination.suffix + ".json"))
         elif args.command == "transcribe":
             result(speech.transcribe(args.audio, args.script.read_text() if args.script else None,
@@ -137,7 +144,7 @@ def main():
             subprocess.run(["bash", "scripts/model.sh"], check=True)
         else:
             parser.print_help()
-    except (ValueError, OSError, KeyError, IndexError, subprocess.CalledProcessError) as error:
+    except (ValueError, OSError, KeyError, IndexError, subprocess.SubprocessError) as error:
         print(f"Studio: {error}", file=sys.stderr)
         return 1
     return 0

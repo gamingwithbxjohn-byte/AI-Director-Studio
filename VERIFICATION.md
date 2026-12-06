@@ -15,3 +15,9 @@ Cloud Linux x86-64 offered four CPU cores, a 32 GiB memory cap, and about 60 GiB
 System Chromium passed Playwright and Three.js software-WebGL rendering. Remotion and HyperFrames each rendered and decoded 24 animated frames. Forma produced a mesh, GLB and 320-pixel image. Blender 4.3.2 produced a headless Cycles CPU still. The original locator example and SVG/PyAV smoke checks passed. See the [capability manifest](manifests/capabilities.json) for version, license and scope.
 
 The bundled Chrome download redirected to policy-blocked `storage.googleapis.com`. The supported system Chromium was used. Live YouTube transcript access encountered proxy restrictions at `www.youtube.com`. The installed Blender version falls below the separate upstream blender-skills requirement. Optional stock search requires authorized provider keys.
+
+## Video sourcing and timing follow-up
+
+- **Commons live, keyless**. Keyword search, exact-title lookup, reviewed fetch and automatic sourcing all passed. Both download paths produced identical bytes and recorded attribution and rights metadata. FFmpeg decoded all 257 frames of the 12.85-second Theora/Ogg racing clip. The matched image search and photo fetch also passed. [Royalbroil, CC BY 3.0](https://commons.wikimedia.org/wiki/File:Lawn_Mower_Racing_GSR_Kartway_May_2008.ogv)
+- **Pexels and Pixabay**. Video endpoint selection, MP4 rendition mapping and the existing photo endpoints passed against API response fixtures. Both live commands reported their missing keys. Live searches and downloads require authorized credentials.
+- **Unequal frame rates**. The focused regression samples frames 298 and 299 of a 30 fps scene from frame 149 of a 150-frame, 15 fps source. A 301-frame request fails because its final sample lands at EOF. The downloaded 20 fps Commons clip also sampled through its last frame in a 30 fps scene.

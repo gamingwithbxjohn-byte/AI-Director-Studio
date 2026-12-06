@@ -1,4 +1,5 @@
 """Deterministic native-resolution still, cutout, map and drawing components."""
+from fractions import Fraction
 from functools import lru_cache
 import math
 from pathlib import Path
@@ -132,6 +133,24 @@ class Scene:
                 self.video = cv2.VideoCapture(str(path))
                 if not self.video.isOpened():
                     raise ValueError(f"Cannot decode B-roll: {path}")
+                try:
+                    source_fps = self.video.get(cv2.CAP_PROP_FPS)
+                    if not math.isfinite(source_fps) or source_fps <= 0:
+                        raise ValueError(f"B-roll has no usable frame rate: {path}")
+                    self.video_rate = Fraction(str(source_fps)).limit_denominator(1_000_000)
+                    self.video_start = Fraction(str(spec.get("media_in_seconds", 0)))
+                    if self.video_start < 0:
+                        raise ValueError("B-roll in-point must be nonnegative")
+                    frame_count = self.video.get(cv2.CAP_PROP_FRAME_COUNT)
+                    # A source frame covers the half-open interval until the next one.
+                    # Test the final sample against EOF and let decoding enforce unknown lengths.
+                    if frame_count > 0 and self.video_frame_at(spec["frames"] - 1) >= int(frame_count):
+                        raise ValueError(f"B-roll runs out before the last output sample: {path}")
+                except ValueError:
+                    self.video.release()
+                    raise
+                self.last_video_frame = None
+                self.last_video_image = None
         self.base = Image.new("RGB", (WIDTH, HEIGHT), INK)
         draw = ImageDraw.Draw(self.base)
         draw.line((110, 100, 1810, 100), fill=GRID, width=2)
@@ -167,18 +186,24 @@ class Scene:
             picture = Image.blend(self.base, picture, fade)
         return picture
 
+    def video_frame_at(self, index):
+        return math.floor((self.video_start + Fraction(index, self.fps)) * self.video_rate)
+
     def photo(self, picture, p, index):
         box = (877, 125, 1810, 917)
         width, height = box[2] - box[0], box[3] - box[1]
         if self.video:
-            source_frame = round((index / self.fps + self.spec.get("media_in_seconds", 0))
-                                 * self.video.get(cv2.CAP_PROP_FPS))
-            if int(self.video.get(cv2.CAP_PROP_POS_FRAMES)) != source_frame:
-                self.video.set(cv2.CAP_PROP_POS_FRAMES, source_frame)
-            available, source = self.video.read()
-            if not available:
-                raise ValueError(f"B-roll ran out at output frame {index}")
-            bg = Image.fromarray(cv2.cvtColor(source, cv2.COLOR_BGR2RGB))
+            source_frame = self.video_frame_at(index)
+            if self.last_video_frame != source_frame:
+                if int(self.video.get(cv2.CAP_PROP_POS_FRAMES)) != source_frame:
+                    if not self.video.set(cv2.CAP_PROP_POS_FRAMES, source_frame):
+                        raise ValueError(f"Cannot seek to B-roll frame {source_frame}")
+                available, source = self.video.read()
+                if not available:
+                    raise ValueError(f"B-roll ran out at output frame {index}")
+                self.last_video_frame = source_frame
+                self.last_video_image = Image.fromarray(cv2.cvtColor(source, cv2.COLOR_BGR2RGB))
+            bg = self.last_video_image
             fg = None
         else:
             bg, fg = self.layers
