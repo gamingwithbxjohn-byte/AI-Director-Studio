@@ -1,0 +1,40 @@
+[
+  {
+    "id": "archive",
+    "kind": "cutout",
+    "media": "apollo-photo",
+    "vertical_framing": -0.096,
+    "outline": [[0.418,0.007],[0.462,0.0],[0.552,0.0],[0.588,0.02],[0.597,0.098],[0.619,0.118],[0.659,0.172],[0.67,0.227],[0.642,0.273],[0.622,0.304],[0.638,0.383],[0.66,0.442],[0.658,0.498],[0.681,0.556],[0.65,0.572],[0.61,0.561],[0.61,0.531],[0.568,0.521],[0.558,0.461],[0.539,0.414],[0.528,0.449],[0.522,0.515],[0.503,0.537],[0.493,0.568],[0.456,0.58],[0.438,0.563],[0.451,0.521],[0.452,0.462],[0.456,0.390],[0.425,0.412],[0.393,0.396],[0.381,0.359],[0.399,0.312],[0.406,0.227],[0.412,0.155],[0.423,0.111]],
+    "kicker": "APOLLO 11  /  20 JULY 1969",
+    "title": ["Reading", "the shadows"],
+    "body": ["Low sunlight makes the lunar terrain", "easier to read."],
+    "section": "01 / ARCHIVE",
+    "footer": "APOLLO FIELD NOTES  ·  SYNTHETIC TEST NARRATION",
+    "attribution": "NEIL ARMSTRONG / NASA  ·  PUBLIC DOMAIN"
+  },
+  {
+    "id": "geometry",
+    "kind": "diagram",
+    "kicker": "LUNAR SURFACE  /  LIGHT & TERRAIN",
+    "title": ["Light at a", "low angle"],
+    "body": ["A long shadow reveals the slope", "and shape of the ground."],
+    "section": "02 / GEOMETRY",
+    "footer": "APOLLO FIELD NOTES  ·  SYNTHETIC TEST NARRATION",
+    "attribution": "ORIGINAL ILLUSTRATION  ·  SCHEMATIC, NOT TO SCALE",
+    "paths": [
+      {"points":[[874,597],[1130,597],[1250,620],[1350,601],[1465,645],[1660,645],[1780,625]],"color":"#b9baaa","width":5,"reveal":[0.01,0.37]},
+      {"points":[[1130,597],[1130,441]],"color":"#f2eade","width":7,"reveal":[0.19,0.39]},
+      {"points":[[891,341],[1030,400],[1130,441],[1660,645]],"arrow":true,"color":"#f4bd65","width":5,"reveal":[0.16,0.66]},
+      {"points":[[1130,597],[1250,620],[1350,601],[1465,645],[1660,645]],"color":"#c58e46","width":10,"reveal":[0.52,0.83]},
+      {"points":[[1130,716],[1130,744],[1660,744],[1660,716]],"color":"#aab1a4","width":3,"reveal":[0.58,0.88]},
+      {"points":[[1278,568],[1321,516],[1396,516]],"color":"#768a81","width":3,"reveal":[0.62,0.87]}
+    ],
+    "labels": [
+      {"xy":[897,267],"text":"INCOMING SUNLIGHT","at":0.09},
+      {"xy":[1409,504],"text":"TERRAIN PROFILE","at":0.78,"color":"#aab1a4"},
+      {"xy":[1270,771],"text":"EXTENDED SHADOW","at":0.81}
+    ],
+    "markers": [{"xy":[1130,441],"at":0.56},{"xy":[1660,645],"at":0.7}],
+    "transition_frames": 5
+  }
+]

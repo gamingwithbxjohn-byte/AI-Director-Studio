@@ -1,0 +1,17 @@
+{
+  "name": "ai-director-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.19.0" },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "forma-3d": "0.4.5",
+    "hyperframes": "0.10.15",
+    "playwright": "1.65.2",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "remotion": "4.0.548",
+    "three": "0.187.0"
+  }
+}

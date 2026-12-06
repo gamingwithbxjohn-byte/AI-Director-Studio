@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studio animation smoke</title>
+<style>
+html,body{margin:0;background:#111716}
+.scene{width:640px;height:360px;display:grid;place-items:center;background:#111716;color:#ffe3a9;font:42px serif}
+.mark{position:absolute;top:220px;left:100px;width:55px;height:5px;background:#ffe3a9;transform-origin:left}
+</style>
+</head>
+<body>
+<div id="studio-test" class="scene" data-composition-id="studio-test" data-width="640" data-height="360" data-duration="1" data-start="0" data-fps="24">
+  <div class="clip" id="title" data-start="0" data-duration="1" data-track-index="0">Studio animation</div>
+  <div class="mark clip" id="mark" data-start="0" data-duration="1" data-track-index="1"></div>
+</div>
+<script>
+const bar = document.querySelector("#mark");
+window.__timelines = {
+  "studio-test": {
+    duration: () => 1,
+    pause() { return this; },
+    seek(time) { bar.style.transform = "scaleX(" + (1 + time * 7) + ")"; return this; }
+  }
+};
+</script>
+</body>
+</html>

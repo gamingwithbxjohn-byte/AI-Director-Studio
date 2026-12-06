@@ -1,0 +1,15 @@
+.venv/
+node_modules/
+.cache/
+__pycache__/
+*.pyc
+.env*
+/assets/
+/downloads/
+/inputs/
+/projects/
+/rendered/
+/outputs/
+/reports/
+
+**/.hyperframes/

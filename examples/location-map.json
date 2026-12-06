@@ -1,0 +1,22 @@
+{
+  "id": "location",
+  "kind": "map",
+  "start_frame": 0,
+  "frames": 120,
+  "kicker": "APOLLO 11  /  LANDING REGION",
+  "title": ["Sea of", "Tranquility"],
+  "body": ["A landing site near the lunar equator."],
+  "section": "LOCATION",
+  "attribution": "ORIGINAL LOCATOR GRID  ·  NASA LRO LANDING SITE",
+  "paths": [
+    {"points":[[975,535],[1660,535]],"color":"#aab1a4","width":4,"reveal":[0.05,0.34]},
+    {"points":[[1260,790],[1260,288]],"arrow":true,"color":"#aab1a4","width":4,"reveal":[0.12,0.47]},
+    {"points":[[1446,499],[1510,432],[1650,432]],"color":"#f4bd65","width":5,"reveal":[0.48,0.76]}
+  ],
+  "labels":[
+    {"xy":[1277,290],"text":"N","at":0.37},
+    {"xy":[974,556],"text":"EQUATOR","at":0.36},
+    {"xy":[1510,389],"text":"0.674° N  23.473° E","size":19,"at":0.75}
+  ],
+  "markers":[{"xy":[1446,499],"at":0.49}]
+}

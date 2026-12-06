@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+case "${1:-help}" in
+  install) shift; exec bash scripts/bootstrap.sh "$@" ;;
+  smoke) shift; exec bash scripts/smoke.sh "$@" ;;
+  help|--help|-h) printf '%s\n' 'Run ./studio install to prepare the toolchain.' 'Run ./studio demo for the native 1080p documentary acceptance project.' 'Run ./studio smoke for engine checks, or ./studio --commands for production commands.' ;;
+  *) exec .venv/bin/python -m studio_lib "$@" ;;
+esac

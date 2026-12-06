@@ -1,0 +1,128 @@
+{
+  "toolkit": [
+    {
+      "upstream": "https://github.com/lemomo-ai/lemo-opuscar",
+      "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+      "version": "2.0.0",
+      "license": "Mixed: MIT for core code, CC BY-NC 4.0 for docs/prompts, CC BY 4.0 for eligible demo material, separate terms for third-party assets and voices.",
+      "location": null,
+      "status": "reference-reviewed",
+      "evidence": "Inspected upstream LICENSE and package manifest (Node >=20). Compatible concepts have original implementations here."
+    },
+    {
+      "upstream": "https://github.com/mrdoob/three.js",
+      "commit_observed": "fd2bd09ef84abb6c80d825066d193812aed1e1e4",
+      "version": "0.187.0",
+      "license": "MIT",
+      "location": "node_modules/three",
+      "status": "pass",
+      "evidence": "Playwright rendered and sampled pixels from an original Three.js mesh using ANGLE SwiftShader."
+    },
+    {
+      "upstream": "https://github.com/FFmpeg/FFmpeg",
+      "commit_observed": "664db42f0f111608bd61180d57c0de3116e3e8aa",
+      "version": "7.1.5-0+deb13u1",
+      "license": "Upstream LGPL/GPL by build configuration; the tested Debian build enables GPL and libx264.",
+      "location": "/usr/bin/ffmpeg and /usr/bin/ffprobe",
+      "status": "pass",
+      "evidence": "Prebuilt system binaries encoded and decoded the delivery and measured loudness. Flite synthesized the test narration. Overlay filter present."
+    },
+    {
+      "upstream": "https://github.com/remotion-dev/remotion",
+      "commit_observed": "e23559c407c47c3bd79fc147e2ff16d621fad9fb",
+      "version": "4.0.548",
+      "license": "Remotion License. Free for qualifying users and noncommercial evaluation. Commercial use outside eligibility requires a company license.",
+      "location": "node_modules/remotion and node_modules/@remotion/cli",
+      "status": "pass-evaluation",
+      "evidence": "Rendered and decoded an original 24-frame clip via system Chromium, swangle, and two workers."
+    },
+    {
+      "upstream": "https://github.com/remotion-dev/skills",
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "license": "No standalone repository license found in the inspected root. Use the reference upstream.",
+      "location": ".cache/references/remotion/SKILL.md (local reference)",
+      "status": "reference-reviewed",
+      "evidence": "Inspected official best-practices skill. The renderer was tested separately."
+    },
+    {
+      "upstream": "https://github.com/heygen-com/hyperframes",
+      "commit_observed": "f00fff5892cc5d1300bf408f2ebaa037bd419956",
+      "version": "0.10.15",
+      "license": "Apache-2.0",
+      "location": "node_modules/hyperframes",
+      "status": "pass",
+      "evidence": "Node >=22.19 required. Rendered and decoded an original 24-frame moving composition using a workspace cache and system Chromium."
+    },
+    {
+      "upstream": "https://github.com/yt-dlp/yt-dlp",
+      "commit_observed": "2dac3f3f757706cf711f5dd8cef4ef8a8d845575",
+      "version": "2026.12.6",
+      "license": "Unlicense for project code with separate third-party terms.",
+      "location": ".venv/bin/yt-dlp",
+      "status": "pass-permitted-direct-mp4",
+      "evidence": "Resolved direct MDN CC0 MP4 metadata using the system TLS trust store via --compat-options no-certifi. This is an extractor test."
+    },
+    {
+      "upstream": "https://github.com/openmontageinc/openmontage",
+      "commit": "ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745",
+      "license": "AGPL-3.0",
+      "location": null,
+      "status": "reference-reviewed",
+      "evidence": "Inspected requirements and upstream license metadata. Its separate pipeline includes SDKs for hosted generation providers."
+    },
+    {
+      "upstream": "https://github.com/el4cteo/blender-skills",
+      "commit": "9e2c3aa216bafc7561287b1dcd3a40a09e69f508",
+      "version": "1.4.2",
+      "license": "MIT",
+      "location": null,
+      "status": "blocked-platform",
+      "evidence": "Upstream README requires Blender 5.2 LTS or newer. System Blender 4.3.2 passed a separate original headless Blender Cycles CPU test."
+    },
+    {
+      "upstream": "https://github.com/wrong-nebula/forma",
+      "commit_observed": "089f2dfd8d71e30730d143599926aa9b2fb90e79",
+      "version": "forma-3d 0.4.5",
+      "license": "GPL-3.0-or-later (npm package)",
+      "location": "node_modules/forma-3d",
+      "status": "pass",
+      "evidence": "Actual npm WASM CLI generated and validated a watertight original box mesh, GLB, and software PNG preview."
+    },
+    {
+      "upstream": "https://github.com/cathrynlavery/diagram-design",
+      "commit": "bba73a8115d619bf7b48256b1bf81d5351f26463",
+      "license": "MIT",
+      "location": ".cache/references/diagram-design/SKILL.md and LICENSE (local reference)",
+      "status": "reference-reviewed",
+      "evidence": "Retrieved only the guidance and notice. The studio's authored line drawing and locator animation passed separate render tests."
+    },
+    {
+      "upstream": "https://github.com/jdepoix/youtube-transcript-api",
+      "commit_observed": "4658ea5d76baad8f302d7c4d03ea0b235852886e",
+      "version": "1.2.6",
+      "license": "MIT",
+      "location": ".venv/lib/python3.12/site-packages/youtube_transcript_api",
+      "status": "installed-network-blocked",
+      "evidence": "Client import passed. Live fetch through www.youtube.com returned ProxyError under restricted access."
+    }
+  ],
+  "runtime": {
+    "cpu_quota_cores": 4,
+    "memory_limit_gib": 32,
+    "disk_free_gib_at_start_approx": 60,
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "python": "3.12.14",
+    "chromium": "156.0.8078.79-1~deb13u1 from the cloud system. Binary fingerprint in chromium.sha256.",
+    "playwright": "1.65.2 using system Chromium",
+    "pillow": "13.0.0",
+    "opencv_headless": "5.1.0.95",
+    "faster_whisper": "1.2.1",
+    "pyav": "16.1.0",
+    "numpy": "2.5.5",
+    "cairosvg": "2.9.1",
+    "soundfile": "0.14.0",
+    "pocketsphinx": "5.0.4 (English acoustic artifacts included in the wheel)",
+    "whisper_model": "Systran/faster-whisper-tiny.en @ 0d3d19a32d3338f10357c0889762bd8d64bbdeba, MIT. All four data files are hash-checked by scripts/model.sh."
+  }
+}
