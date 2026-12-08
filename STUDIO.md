@@ -34,6 +34,20 @@ Apply these defaults to every documentary unless the user changes them for a par
 - Before delivery, check every shot duration, duplicate assets and overlapping source ranges, and visually compare the rendered shots for repeated or near-identical content. Review the actual export for narration alignment, readable text, clean masks, smooth movement, and coherent transitions. Correct failures and record what was actually checked in the project's delivery report.
 - Preserve the established narration-first workflow and no-background-music default. Export native 1080p with the existing file-level QA. Do not claim reference-level or full-length quality based solely on resolution, scene count, or a short technical demo.
 
+
+## Selectable style: Vox-inspired Editorial
+
+Select this mode by setting the timeline's top-level `"style": "vox-editorial"`. Existing photo, cutout, diagram, map and title scenes remain supported and can be mixed with the four new CPU-native scene kinds. The original styles and narration workflow remain unchanged.
+
+- `editorial_evidence`: string title and attribution, evidence_type EXCERPT / PARAPHRASE / TEST EXAMPLE, 1–6 short lines, zero-based highlight_line.
+- `editorial_collage`: string title and attribution, images array of 1–3 objects containing media (asset key) and caption. Use licensed photos or prepared transparent PNG cutouts.
+- `editorial_chart`: string title and attribution, unit string, rows array of 1–5 label/value objects, finite nonnegative values and at least one positive value.
+- `editorial_map`: string title and attribution, map_label SCHEMATIC or SOURCE MAP, paths arrays of normalized coordinate pairs, optional markers with xy and label. Use verified geographic geometry or identify the schematic as not to scale.
+
+All scene types use the same contiguous start_frame and frames timeline. In this mode the validator rejects shots over seven seconds, nonfinal shots below five seconds, and identical scene specifications ignoring IDs and timing. This is not a perceptual duplicate detector: inspect near-duplicates, reused media and overlapping B-roll manually before delivery. Preserve the original voiceover, no music, 1920×1080 at 30 fps. Use hard cuts and narrative-timed internal reveals. Verify every evidence quotation, number and map; do not reproduce Vox branding or falsely imply affiliation. Do not use synthetic demo content as historical evidence. Deliver a clickable MP4 attachment, not only a cloud path.
+
+Implementation: original Pillow/FFmpeg graphics, no new packages or paid API. Inspired by editorial techniques reviewed in https://github.com/Alisa0808/vox-director and https://github.com/SousekiL/vox-style-video; no upstream code copied. Remotion remains optional subject to its license. Four new scene classes rendered successfully in a separate CPU test (20 seconds, 600 frames, H.264 1080p30, full decode). Full integrated cloud render still requires verification.
+
 ## Find and download video B-roll
 
 ```bash
