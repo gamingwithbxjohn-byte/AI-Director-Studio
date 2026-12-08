@@ -15,11 +15,12 @@ from PIL import Image, ImageDraw
 
 from .media import probe, sha256
 from .visuals import HEIGHT, WIDTH, Scene, font
+from . import editorial
 
 FFMPEG = ["ffmpeg", "-hide_banner", "-nostdin", "-y", "-filter_threads", "2"]
 ENCODER = ["-c:v", "libx264", "-threads", "2", "-preset", "fast", "-crf", "18",
            "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
-KINDS = {"photo", "cutout", "diagram", "map", "title"}
+KINDS = {"photo", "cutout", "diagram", "map", "title"} | editorial.KINDS
 
 
 def save_json(path, data):
@@ -54,10 +55,13 @@ def validate(plan):
             raise ValueError(f"Invalid transition duration: {name}")
         if entry["kind"] in {"map", "photo", "cutout"} and not entry.get("attribution"):
             raise ValueError(f"Missing attribution in {name}")
+        if entry["kind"] in editorial.KINDS:
+            editorial.validate_spec(entry)
         names.add(name)
         start += entry["frames"]
     if not start:
         raise ValueError("The timeline is empty")
+    editorial.validate_pacing(plan)
     return start
 
 
@@ -76,7 +80,7 @@ def envelope(samples, fps):
 def scene_signature(spec, media, narration, fps):
     inputs = {
         "scene": spec, "fps": fps, "media": media, "narration": narration,
-        "renderer": {file.name: sha256(file) for file in (Path(__file__), Path(__file__).with_name("visuals.py"))},
+        "renderer": {file.name: sha256(file) for file in (Path(__file__), Path(__file__).with_name("visuals.py"), Path(__file__).with_name("editorial.py"))},
     }
     return hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()[:24]
 
@@ -219,12 +223,16 @@ def render(plan, output, force=False):
         files = []
         for spec in plan["scenes"]:
             sid = spec["id"]
-            signature = scene_signature(spec, checksums.get(spec.get("media")), voice_sha, fps)
+            media_hashes = checksums.get(spec.get("media"))
+            if spec["kind"] == "editorial_collage":
+                media_hashes = {item["media"]: checksums[item["media"]] for item in spec["images"]}
+            signature = scene_signature(spec, media_hashes, voice_sha, fps)
             path = directory / f"{sid}-{signature}.mp4"
             begin = time.monotonic()
             cached = not force and path.exists() and valid_cache(path, spec["frames"])
             if not cached:
-                render_scene(Scene(spec, tracks, fps), fps, peaks, path)
+                scene_type = editorial.EditorialScene if spec["kind"] in editorial.KINDS else Scene
+                render_scene(scene_type(spec, tracks, fps), fps, peaks, path)
             entries.append({"id": sid, "frames": spec["frames"], "cached": cached,
                             "wall_seconds": round(time.monotonic() - begin, 2)})
             files.append(path)
